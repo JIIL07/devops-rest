@@ -1,0 +1,19 @@
+{
+  "started_at_utc": "2026-12-15T10:22:39.846786+00:00",
+  "url": "http://127.0.0.1:8000",
+  "scenario": [
+    "GET /health",
+    "GET /api/hello"
+  ],
+  "duration_seconds_configured": 20,
+  "duration_seconds_actual": 19.905,
+  "target_requests_per_second": 10,
+  "requests": 200,
+  "status_counts": {
+    "200": 200
+  },
+  "errors": 0,
+  "response_ms_mean": 1.719,
+  "response_ms_p95": 2.89,
+  "response_ms_max": 19.765
+}
