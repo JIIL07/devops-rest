@@ -19,3 +19,32 @@ jobs:
       - run: python -m ruff check .
       - run: python -m unittest discover -s tests -v
       - run: docker build -t devops-rest:ci .
+      - name: Запуск Compose и проверка мониторинга
+        run: |
+          docker compose up -d --build
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:8000/health >/dev/null && curl -fsS http://localhost:3000/api/health >/dev/null && curl -fsS 'http://localhost:9090/api/v1/query?query=up%7Bjob%3D%22app%22%7D' | python -c 'import json,sys; d=json.load(sys.stdin); assert d["data"]["result"] and d["data"]["result"][0]["value"][1] == "1"'; then break; fi
+            if [ "$i" = 60 ]; then docker compose logs; exit 1; fi
+            sleep 2
+          done
+          curl -fsS http://localhost:8000/api/hello
+          curl -fsS http://localhost:3000/api/dashboards/uid/devops-rest | python -c 'import json,sys; d=json.load(sys.stdin); assert len(d["dashboard"]["panels"]) >= 4'
+          python load/load_test.py --duration 20 --rate 10 --output /tmp/ci-load-results.json
+          python -c 'import json; assert json.load(open("/tmp/ci-load-results.json"))["errors"] == 0'
+      - name: Проверка сохранения и загрузки образа
+        run: |
+          docker save -o /tmp/devops-rest.tar devops-rest:v1.0.0
+          docker load -i /tmp/devops-rest.tar
+          docker run -d --name image-check -p 127.0.0.1:8001:8000 devops-rest:v1.0.0
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://localhost:8001/health
+          docker stop image-check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: docker-image-and-load-${{ github.sha }}
+          path: |
+            /tmp/devops-rest.tar
+            /tmp/ci-load-results.json
+          retention-days: 7
+      - name: Остановка Compose
+        if: always()
+        run: docker compose down
