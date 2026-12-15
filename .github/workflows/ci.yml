@@ -36,7 +36,7 @@ jobs:
           docker save -o /tmp/devops-rest.tar devops-rest:v1.0.0
           docker load -i /tmp/devops-rest.tar
           docker run -d --name image-check -p 127.0.0.1:8001:8000 devops-rest:v1.0.0
-          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://localhost:8001/health
+          curl --retry 10 --retry-all-errors --retry-delay 1 -fsS http://localhost:8001/health
           docker stop image-check
       - uses: actions/upload-artifact@v4
         with:
