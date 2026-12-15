@@ -24,7 +24,7 @@ class APITest(unittest.TestCase):
 
     def test_health(self):
         with urllib.request.urlopen(self.base + "/health") as response:
-            self.assertEqual(json.load(response), {"status": "ok"})
+            self.assertEqual(json.load(response), {"status": "intentionally-failing"})
 
     def test_hello(self):
         with urllib.request.urlopen(self.base + "/api/hello") as response:
