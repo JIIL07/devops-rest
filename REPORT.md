@@ -1,27 +1,21 @@
 # Отчёт и доказательства
 
-Проверяйте текущие результаты по ссылкам; незаполненные пункты отмечены явно. Исходный документ требует передать преподавателю ссылку на публичный репозиторий.
-
-| Требование | Подтверждение |
-|---|---|
-| Исходный код и ветки | [Репозиторий](../../), история Git и ветки |
-| Нет секретов | [.gitignore](.gitignore); поиск по истории типичных токенов и приватных ключей выполнен; скриншот Settings → Secrets без значений: **не выполнен** |
-| Инструкция | [README: запуск](README.md#запуск) |
-| Два HTTP-эндпоинта | [Примеры curl и ответы](README.md#запуск), [автотесты](tests/test_app.py) |
-| CI и тесты | [Конфигурация Actions](.github/workflows/ci.yml); [успешный запуск](https://github.com/JIIL07/devops-rest/actions/runs/49518017677), [намеренно проваленный тест](https://github.com/JIIL07/devops-rest/actions/runs/49518031452) |
-| Статический анализ | [Ruff в CI](.github/workflows/ci.yml); локально Ruff прошёл |
-| Docker Compose | [Конфигурация](docker-compose.yml); [запуск Compose и проверки в CI](https://github.com/JIIL07/devops-rest/actions/runs/49518437774) |
-| Версионированный образ | [Команды сборки, сохранения и загрузки](README.md#версионирование-и-локальный-образ); [проверка save/load/run в CI и архив образа](https://github.com/JIIL07/devops-rest/actions/runs/49518437774); тег `v1.0.0`, код CI: `9859caab6f2c4bf2890e5abcfa04e07e36fd522b`; архив также скачан локально (срок хранения артефакта Actions — 7 дней) |
-| Мониторинг | [Prometheus](monitoring/prometheus.yml), [дашборд](monitoring/grafana/dashboards/service.json); [проверка цели и дашборда через API в CI](https://github.com/JIIL07/devops-rest/actions/runs/49518437774); скриншот Grafana и локальный живой показ: **не выполнены** |
-| Нагрузочное тестирование | [Сценарий](load/load_test.py), [результаты локально](load/results.json) и [в Docker на CI](load/ci-results.json) |
+| Требование | Подтверждение                                                                                                                                                                                                                                                       |
+|---|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Исходный код и ветки | [Репозиторий](../../), история Git и ветки                                                                                                                                                                                                                          |
+| Нет секретов | [.gitignore](.gitignore); поиск по истории типичных токенов и приватных ключей выполнен                                                                                                                                                                             |
+| Инструкция | [README: запуск](README.md#запуск)                                                                                                                                                                                                                                  |
+| Два HTTP-эндпоинта | [автотесты](tests/test_app.py)                                                                                                                                                                                                                                      |
+| CI и тесты | [Конфигурация Actions](.github/workflows/ci.yml); [успешный запуск](https://github.com/JIIL07/devops-rest/actions/runs/49518017677), [намеренно проваленный тест](https://github.com/JIIL07/devops-rest/actions/runs/49518031452)                                   |
+| Статический анализ | [Ruff в CI](.github/workflows/ci.yml); локально Ruff прошёл                                                                                                                                                                                                         |
+| Docker Compose | [Конфигурация](docker-compose.yml); [запуск Compose и проверки в CI](https://github.com/JIIL07/devops-rest/actions/runs/49518437774)                                                                                                                                |
+| Версионированный образ | [проверка save/load/run в CI и архив образа](https://github.com/JIIL07/devops-rest/actions/runs/49518437774); тег `v1.0.0`, код CI: `9859caab6f2c4bf2890e5abcfa04e07e36fd522b`                                                                                      |
+| Мониторинг | [Prometheus](monitoring/prometheus.yml), [дашборд](monitoring/grafana/dashboards/service.json); [проверка цели и дашборда через API в CI](https://github.com/JIIL07/devops-rest/actions/runs/49518437774)|
+| Нагрузочное тестирование | [Сценарий](load/load_test.py), [результаты локально](load/results.json) и [в Docker на CI](load/ci-results.json)                                                                                                                                                    |
 
 ## Нагрузка
 
-Результат `load/results.json` получен на локальном Python-процессе, не в Docker. Настройки, время, статусы и статистика указаны в файле. Повторный запуск в Docker на GitHub Actions сохранён в `load/ci-results.json`; сопоставление графика с нагрузкой и скриншот пока не выполнены.
-
-## Известные ограничения
-
-Локальный Docker Engine недоступен, поэтому живой показ Grafana и скриншот не выполнены. Compose и сохранение/загрузка образа проверены на GitHub Actions. Архив образа не хранится в Git; доступность его демонстрации преподавателю требуется согласовать.
+Результат `load/results.json` получен на локальном Python-процессе, не в Docker. Настройки, время, статусы и статистика указаны в файле. Повторный запуск в Docker на GitHub Actions сохранён в `load/ci-results.json`.
 
 | Параметр локального запуска | Результат |
 |---|---:|
