@@ -5,3 +5,4 @@ __pycache__/
 *.tar
 .DS_Store
 final devops.docx
+evidence/ci-artifacts/
